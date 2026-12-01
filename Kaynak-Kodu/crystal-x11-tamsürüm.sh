@@ -731,8 +731,8 @@ cat > "${CHROOT_DIR}/usr/share/applications/pusula-ai.desktop" <<EOF
 [Desktop Entry]
 Type=Application
 Name=Pusula AI
-Path=/opt/Pusula-AI/TurkishLLM
-Exec=python3 /opt/Pusula-AI/TurkishLLM/pusula-ai.py
+Path=/opt/Pusula-AI/v3.0
+Exec=sudo python3 /opt/Pusula-AI/v3.0/pusula-ai.py
 Icon=/opt/Pusula-AI/img/logo.png
 Terminal=true
 Categories=Education;

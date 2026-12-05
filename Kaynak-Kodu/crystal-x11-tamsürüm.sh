@@ -136,6 +136,8 @@ chroot_install python3 python3-pip python3-venv falkon pipx
 chroot "${CHROOT_DIR}" pip3 install --break-system-packages --root-user-action=ignore \
     yfinance mplfinance scikit-learn xgboost PyQt6 sentencepiece requests ijson pandas pyarrow pypdf
 
+chroot "${CHROOT_DIR}" pip3 install --break-system-packages --root-user-action=ignore "kivy[base]" pytz libephemeris
+
 chroot "${CHROOT_DIR}" pip3 install --break-system-packages --root-user-action=ignore \
     "jax[cuda12]" flax optax
 
@@ -447,6 +449,7 @@ dbus-run-session -- sh -c '
     gio set /root/Desktop/pusula-finans.desktop metadata::trust true 2>/dev/null || true
     gio set /root/Desktop/crystal-setup.desktop metadata::trust true 2>/dev/null || true
     gio set /root/Desktop/pusula-ai.desktop metadata::trust true 2>/dev/null || true
+    gio set /root/Desktop/dijital-ikiz.desktop metadata::trust true 2>/dev/null || true
 
     xrdb -merge ~/.Xresources 2>/dev/null || true
     setxkbmap tr >/dev/null 2>&1 || true
@@ -740,6 +743,27 @@ EOF
 
 cp "${CHROOT_DIR}/usr/share/applications/pusula-ai.desktop" "${CHROOT_DIR}/root/Desktop/pusula-ai.desktop"
 chmod +x "${CHROOT_DIR}/root/Desktop/pusula-ai.desktop"
+
+mkdir -p "${CHROOT_DIR}/opt/dijital-ikiz"
+cp -a "${SCRIPT_DIR}/Dijital-ikiz/." "${CHROOT_DIR}/opt/dijital-ikiz/"
+chown -R root:root "${CHROOT_DIR}/opt/dijital-ikiz"
+find "${CHROOT_DIR}/opt/dijital-ikiz" -type d -exec chmod 755 {} \;
+find "${CHROOT_DIR}/opt/dijital-ikiz" -type f -exec chmod 644 {} \;
+chmod +x "${CHROOT_DIR}/opt/dijital-ikiz/dijital-ikiz.py" 2>/dev/null || true
+
+cat > "${CHROOT_DIR}/usr/share/applications/dijital-ikiz.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Dijital İkiz
+Path=/opt/dijital-ikiz
+Exec=sudo python3 /opt/dijital-ikiz/dijital-ikiz.py
+Icon=/opt/dijital-ikiz/img/logo.png
+Terminal=false
+Categories=Education;
+EOF
+
+cp "${CHROOT_DIR}/usr/share/applications/dijital-ikiz.desktop" "${CHROOT_DIR}/root/Desktop/dijital-ikiz.desktop"
+chmod +x "${CHROOT_DIR}/root/Desktop/dijital-ikiz.desktop"
 
 cat > "${CHROOT_DIR}/usr/lib/os-release" <<EOF
 PRETTY_NAME="Crystal OS 1.3"

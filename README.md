@@ -1,3 +1,5 @@
+<img width="1033" height="411" alt="logo" src="https://github.com/user-attachments/assets/d515e23e-852f-400d-ba96-0798dd63a961" />
+
 ## Crystal OS — Türkiye'nin Yeni Nesil İşletim Sistemi
 
 Crystal OS, Türkiye'nin Yeni Nesil İşletim Sistemi vizyonu kapsamında geliştirilen açık kaynaklı bir işletim sistemi projesidir.
